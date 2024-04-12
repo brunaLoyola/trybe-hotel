@@ -17,13 +17,19 @@ namespace TrybeHotel.Controllers
         // 2. Desenvolva o endpoint GET /city
         [HttpGet]
         public IActionResult GetCities(){
-            throw new NotImplementedException();
+            return Ok(_repository.GetCities());
         }
 
         // 3. Desenvolva o endpoint POST /city
         [HttpPost]
         public IActionResult PostCity([FromBody] City city){
-            throw new NotImplementedException();
+            try{
+                var newCity = _repository.AddCity(city);
+                return Created("", newCity);
+            }
+            catch (Exception e){
+                return BadRequest("Failed to create city: " + e.Message);
+            }       
         }
     }
 }
