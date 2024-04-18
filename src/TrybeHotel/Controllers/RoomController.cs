@@ -15,17 +15,36 @@ namespace TrybeHotel.Controllers
         }
 
         // 6. Desenvolva o endpoint GET /room/:hotelId
-        [HttpGet("{HotelId}")]
-        public IActionResult GetRoom(int HotelId){
-            throw new NotImplementedException();
-        }
+       [HttpGet("{hotelId}")]
+public IActionResult GetRooms(int hotelId)
+{
+    try
+    {
+        var rooms = _repository.GetRooms(hotelId);
+        return Ok(rooms);
+    }
+    catch (Exception e)
+    {
+        return StatusCode(500, "Internal server error: " + e.Message);
+    }
+}
+
+
 
         // 7. Desenvolva o endpoint POST /room
         [HttpPost]
-        public IActionResult PostRoom([FromBody] Room room){
-            throw new NotImplementedException();
-        }
-
+public IActionResult PostRoom([FromBody] Room room)
+{
+    try
+    {
+        var newRoomDto = _repository.AddRoom(room);
+        return Created("", newRoomDto);
+    }
+    catch (Exception e)
+    {
+        return StatusCode(500, "Internal server error: " + e.Message);
+    }
+}
         // 8. Desenvolva o endpoint DELETE /room/:roomId
         [HttpDelete("{RoomId}")]
         public IActionResult Delete(int RoomId)
