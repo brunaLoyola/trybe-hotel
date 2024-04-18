@@ -49,7 +49,7 @@ public IActionResult PostRoom([FromBody] Room room)
         [HttpDelete("{RoomId}")]
         public IActionResult Delete(int RoomId)
         {
-            throw new NotImplementedException();
-        }
+            _repository.DeleteRoom(RoomId);
+            return NoContent();}
     }
 }
